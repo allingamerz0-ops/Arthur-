@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>AetherTrack Pro X</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">AI Cricket Speed Radar Gun</p>
+        <h1>AetherTrack Pro X</h1>
+      </div>
+      <div class="status-strip">
+        <span id="connectionState" class="status-pill">offline</span>
+        <span id="sessionId" class="session-chip">session pending</span>
+      </div>
+    </header>
+
+    <section class="workbench">
+      <section class="video-panel" aria-label="Video analysis">
+        <div class="panel-head">
+          <h2>Vision Feed</h2>
+          <span id="stateBadge" class="state-badge">IDLE</span>
+        </div>
+        <div class="video-frame">
+          <video id="phoneVideo" playsinline muted></video>
+          <canvas id="videoCanvas" width="1280" height="720"></canvas>
+          <div class="reticle"></div>
+        </div>
+      </section>
+
+      <aside class="analytics-panel" aria-label="Delivery analytics">
+        <div class="panel-head">
+          <h2>Radar Analytics</h2>
+          <span id="deliveryType" class="delivery-chip">unknown</span>
+        </div>
+        <div class="metric-grid">
+          <article class="metric metric-primary">
+            <span>Current</span>
+            <strong id="currentSpeed">0.0</strong>
+            <small>km/h</small>
+          </article>
+          <article class="metric">
+            <span>Max</span>
+            <strong id="maxSpeed">0.0</strong>
+            <small>km/h</small>
+          </article>
+          <article class="metric">
+            <span>Release</span>
+            <strong id="releaseSpeed">0.0</strong>
+            <small>km/h</small>
+          </article>
+          <article class="metric">
+            <span>Deviation</span>
+            <strong id="deviation">0.000</strong>
+            <small>m</small>
+          </article>
+        </div>
+        <div class="trajectory-card">
+          <div class="panel-head compact">
+            <h2>3D Trajectory</h2>
+            <span id="frameCounter">0 fps</span>
+          </div>
+          <div id="trajectory3d" class="trajectory-view"></div>
+        </div>
+        <div class="event-feed">
+          <div class="panel-head compact">
+            <h2>Events</h2>
+            <span id="confidence">0%</span>
+          </div>
+          <ol id="eventList"></ol>
+        </div>
+      </aside>
+    </section>
+
+    <nav class="control-dock" aria-label="Analysis controls">
+      <button id="startBtn" class="control primary" type="button">Start</button>
+      <button id="stopBtn" class="control" type="button">Stop</button>
+      <button id="resetBtn" class="control" type="button">Reset</button>
+      <button id="cameraBtn" class="control" type="button">Phone Camera</button>
+      <button id="csvBtn" class="control" type="button">CSV</button>
+      <button id="reportBtn" class="control" type="button">Report</button>
+    </nav>
+  </main>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
+
